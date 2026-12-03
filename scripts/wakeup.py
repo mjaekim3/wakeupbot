@@ -74,8 +74,11 @@ def main():
     token = os.environ.get('SUPABASE_ACCESS_TOKEN', '').strip()
     if not re.fullmatch(r'[a-z0-9]{20}', ref):
         raise BotError('Set SUPABASE_PROJECT_REF to the 20-character project ref.')
-    if not token or '\n' in token or '\r' in token:
-        raise BotError('Set SUPABASE_ACCESS_TOKEN in GitHub Actions Secrets (Management API token).')
+    if not token:
+        raise BotError('SUPABASE_ACCESS_TOKEN is missing or empty. Add the Supabase Management API token '
+                       'as an Actions repository secret in Settings → Secrets and variables → Actions.')
+    if '\n' in token or '\r' in token:
+        raise BotError('SUPABASE_ACCESS_TOKEN must be a single-line Supabase Management API token.')
     result = run(ref, token, os.environ.get('DRY_RUN', 'false').lower() == 'true')
     print(result)
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
@@ -87,5 +90,9 @@ if __name__ == '__main__':
     try:
         main()
     except BotError as error:
-        print('ERROR:', str(error), file=sys.stderr)
+        if os.environ.get('GITHUB_ACTIONS') == 'true':
+            message = str(error).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+            print(f'::error title=Supabase auto restore::{message}')
+        else:
+            print('ERROR:', str(error), file=sys.stderr)
         sys.exit(1)
