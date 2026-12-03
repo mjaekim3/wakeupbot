@@ -11,6 +11,8 @@
 3. Actions → Supabase auto restore → Run workflow에서 기본값인 상태 확인(dry run)을 실행합니다.
 4. 확인이 성공하면 dry run 체크를 해제해 실제 복원을 시험합니다. 활성 프로젝트는 복원 요청을 보내지 않습니다. 이후 시간별 자동 실행은 실제 복원 모드입니다.
 
+Actions 실행에 `SUPABASE_ACCESS_TOKEN is missing or empty` 오류가 표시되면 이 저장소의 Actions 저장소 시크릿에 위 이름으로 토큰을 저장한 뒤 dry run을 다시 실행하세요. 상태 확인에도 토큰이 필요합니다.
+
 워크플로 파일은 기본 브랜치에 있어야 합니다. 토큰 미설정/만료 또는 권한 부족 시 실행은 실패하며 설정 후 다시 실행해야 합니다. 실패 알림은 GitHub 계정 Settings → Notifications → Actions에서 설정하세요. 이 봇은 별도 메시지를 전송하지 않습니다.
 
 ## 운영 시 유의할 점
