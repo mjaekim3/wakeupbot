@@ -1,6 +1,6 @@
 # FirstEduKit Supabase 자동 복원 봇
 
-대상 프로젝트: `pukympuccioavfwlqioj`
+대상 프로젝트: `azijugfwobxykipfvmok` (FirstEduKitSeries-Seoul, 2026-12-04 서울 이전)
 
 매시간 17분(한국 시간도 매시간 17분)에 프로젝트 상태를 확인합니다. `INACTIVE`일 때만 공식 Management API로 복원을 한 번 요청합니다. 정상 프로젝트는 변경하지 않으며, 이미 복원 중이면 추가 요청 없이 기다립니다. 최대 10분 동안 `ACTIVE_HEALTHY` 여부를 확인하고 실패하면 Actions 실행을 실패 처리합니다. 학생 데이터나 DB 테이블을 읽지 않습니다.
 
